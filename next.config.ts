@@ -1,21 +1,26 @@
-import type { NextConfig } from "next";
+import type { NextConfig } from 'next'
 
 const nextConfig: NextConfig = {
   /* config options here */
   experimental: {
-    agentFeedback: true,
+    agentFeedback: true
   },
   cacheComponents: true,
   partialPrefetching: true,
   reactCompiler: true,
   turbopack: {
     rules: {
-      "*.css": {
-        loaders: ["@tailwindcss/turbopack"],
-        as: "*.css",
-      },
-    },
+      '*.css': {
+        loaders: ['@tailwindcss/turbopack'],
+        as: '*.css'
+      }
+    }
   },
-};
+  devIndicators: false
+}
 
-export default nextConfig;
+export default nextConfig
+
+// Webpack
+// Vite - Rollup  // (React Router + Zustand + TanStack Query)
+// Next.js - Turbopack
