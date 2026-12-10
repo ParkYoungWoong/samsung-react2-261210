@@ -7,7 +7,8 @@ const links = [
   { href: '/about', label: 'About' },
   { href: '/movies', label: 'Movies' },
   { href: '/async', label: 'Async' },
-  { href: '/parallel', label: 'Parallel' }
+  { href: '/parallel', label: 'Parallel' },
+  { href: '/signin', label: 'Sign In' }
 ]
 
 export default function Header() {
