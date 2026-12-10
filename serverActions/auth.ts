@@ -9,5 +9,6 @@ export async function signIn(formData: FormData) {
 }
 
 export async function testFn() {
+  'use cache'
   console.log('로그가 클라이언트와 서버 중, 어디에 출력되나요?!')
 }
