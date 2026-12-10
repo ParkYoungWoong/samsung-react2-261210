@@ -1,6 +1,7 @@
 import type { MovieDetails } from '@/types/movie'
 import Image from 'next/image'
 import Modal from '@/components/Modal'
+import Link from 'next/link'
 
 // http://localhost:3000/movies/tt4116284?abc=778899
 
@@ -24,12 +25,14 @@ export default async function MovieDetailsPage({
     <Modal>
       <h1>{movie.Title}</h1>
       <p>{movie.Plot}</p>
-      <Image
-        src={movie.Poster}
-        alt={movie.Title}
-        width={400}
-        height={600}
-      />
+      <Link href={`/poster/${movieId}`}>
+        <Image
+          src={movie.Poster}
+          alt={movie.Title}
+          width={400}
+          height={600}
+        />
+      </Link>
     </Modal>
   )
 }
