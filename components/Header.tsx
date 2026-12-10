@@ -4,7 +4,8 @@ import { usePathname } from 'next/navigation'
 
 const links = [
   { href: '/', label: 'Home' },
-  { href: '/about', label: 'About' }
+  { href: '/about', label: 'About' },
+  { href: '/movies', label: 'Movies' }
 ]
 
 export default function Header() {
@@ -12,8 +13,17 @@ export default function Header() {
   return (
     <header>
       <nav>
-        <Link href="/">Home</Link>
-        <Link href="/about">About</Link>
+        {/* <Link href="/">Home</Link>
+        <Link href="/about">About</Link> */}
+        {links.map(link => (
+          <Link
+            key={link.href}
+            href={link.href}
+            prefetch={true}
+            className={`${pathname === link.href ? 'bg-red-500 text-white' : ''} px-2 py-1`}>
+            {link.label}
+          </Link>
+        ))}
       </nav>
     </header>
   )

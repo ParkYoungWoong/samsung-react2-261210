@@ -1,0 +1,49 @@
+export interface MovieDetails {
+  Title: string
+  Year: string
+  Rated: string
+  Released: string
+  Runtime: string
+  Genre: string
+  Director: string
+  Writer: string
+  Actors: string
+  Plot: string
+  Language: string
+  Country: string
+  Awards: string
+  Poster: string
+  Ratings: Rating[]
+  Metascore: string
+  imdbRating: string
+  imdbVotes: string
+  imdbID: string
+  Type: string
+  DVD: string
+  BoxOffice: string
+  Production: string
+  Website: string
+  Response: string
+}
+export interface Rating {
+  Source: string
+  Value: string
+}
+
+export type MoviesResponse = MoviesResponseSuccess | MoviesResponseFailure
+export interface MoviesResponseSuccess {
+  Search: Movie[]
+  totalResults: `${number}`
+  Response: 'True'
+}
+export interface MoviesResponseFailure {
+  Error: string
+  Response: 'False'
+}
+export interface Movie {
+  Title: string
+  Year: string
+  imdbID: string
+  Type: string
+  Poster: string
+}
