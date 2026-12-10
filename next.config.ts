@@ -16,7 +16,15 @@ const nextConfig: NextConfig = {
       }
     }
   },
-  devIndicators: false
+  devIndicators: false,
+  images: {
+    remotePatterns: [
+      {
+        protocol: 'https',
+        hostname: 'm.media-amazon.com'
+      }
+    ]
+  }
 }
 
 export default nextConfig

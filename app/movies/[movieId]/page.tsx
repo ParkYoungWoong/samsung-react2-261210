@@ -1,9 +1,16 @@
 import type { MovieDetails } from '@/types/movie'
+import Image from 'next/image'
+import Modal from '@/components/Modal'
+
+// http://localhost:3000/movies/tt4116284?abc=778899
 
 export default async function MovieDetailsPage({
-  params
+  params,
+  searchParams
 }: PageProps<'/movies/[movieId]'>) {
   const { movieId } = await params
+  const { abc } = await searchParams
+  console.log('ABC::::::', abc)
 
   async function fetchMovie() {
     // await new Promise(resolve => setTimeout(resolve, 2000))
@@ -14,9 +21,15 @@ export default async function MovieDetailsPage({
   const movie = await fetchMovie()
 
   return (
-    <>
+    <Modal>
       <h1>{movie.Title}</h1>
       <p>{movie.Plot}</p>
-    </>
+      <Image
+        src={movie.Poster}
+        alt={movie.Title}
+        width={400}
+        height={600}
+      />
+    </Modal>
   )
 }

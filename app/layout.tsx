@@ -1,5 +1,6 @@
 import './globals.css'
 import Header from '@/components/Header'
+import { Suspense } from 'react'
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
@@ -7,7 +8,9 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
       lang="ko"
       className="antialiased">
       <body>
-        <Header />
+        <Suspense>
+          <Header />
+        </Suspense>
         {children}
       </body>
     </html>
