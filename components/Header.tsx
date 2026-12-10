@@ -5,7 +5,8 @@ import { usePathname } from 'next/navigation'
 const links = [
   { href: '/', label: 'Home' },
   { href: '/about', label: 'About' },
-  { href: '/movies', label: 'Movies' }
+  { href: '/movies', label: 'Movies' },
+  { href: '/async', label: 'Async' }
 ]
 
 export default function Header() {
