@@ -1,5 +1,5 @@
 // GET, POST, PUT, DELETE, PATCH, HEAD, OPTIONS
-// curl http://localhost:3000/api/users?abc=123 -X POST -d "{ email: 'neo@heropy.dev' }"
+// curl http://localhost:3000/api/users?abc=123 -X POST -d '{ "email": "neo@heropy.dev" }'
 
 import { NextResponse } from 'next/server'
 import type { NextRequest } from 'next/server'
