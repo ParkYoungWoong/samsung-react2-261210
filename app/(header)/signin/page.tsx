@@ -1,4 +1,4 @@
-import { signIn } from '@/serverActions/auth'
+import { signIn } from '@/lib/auth'
 
 // http://localhost:3000/signin?redirectTo=/movies/tt4116284
 // http://localhost:3000/signin?redirectTo=/stores/71
@@ -9,7 +9,6 @@ export default async function SignInPage({
 
   return (
     <>
-      <h1>{redirectTo}</h1>
       <form action={signIn}>
         <input
           type="hidden"

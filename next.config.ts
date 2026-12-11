@@ -27,6 +27,10 @@ const nextConfig: NextConfig = {
       {
         protocol: 'https',
         hostname: 'img.omdbapi.com'
+      },
+      {
+        protocol: 'https',
+        hostname: 'api.dicebear.com'
       }
     ]
   }

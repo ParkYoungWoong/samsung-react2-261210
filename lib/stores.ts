@@ -34,7 +34,7 @@ interface StoresPageResponse {
 export async function getStoresPage(query: string, page: number) {
   'use cache'
   cacheTag(STORES_TAG)
-  cacheLife('hours')
+  cacheLife('max')
 
   const params = new URLSearchParams({
     _page: String(Number.isSafeInteger(page) ? page : 1),
