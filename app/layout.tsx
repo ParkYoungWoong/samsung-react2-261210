@@ -8,7 +8,11 @@ const noto = Noto_Sans_KR({
 })
 
 export const metadata: Metadata = {
-  title: '삼성전자 React 심화 과정', // <title>
+  // title: '삼성전자 React 심화 과정', // <title>
+  title: {
+    template: '%s | 삼성전자 React 심화 과정',
+    default: '삼성전자 React 심화 과정'
+  },
   description: '삼성전자 React 심화 과정에 대한 설명입니다.',
   // Open Graph Protocol
   openGraph: {

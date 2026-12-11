@@ -7,16 +7,32 @@ import type { Metadata } from 'next'
 import axios from 'axios'
 import { cache } from 'react'
 
+// Fetch
 async function fetchMovie(movieId: string) {
-  // await new Promise(resolve => setTimeout(resolve, 2000))
-
-  // Fetch!
-  // const res = await fetch(`https://omdbapi.com/?apikey=9d38c929&i=${movieId}`, { cache: 'force-cache' })
-  // const res = await fetch(`https://omdbapi.com/?apikey=9d38c929&i=${movieId}`)
-  // const movie: MovieDetails = await res.json()
-  // return movie
-
-  // Axios!
+  const res = await fetch(
+    `https://omdbapi.com/?apikey=${process.env.OMDB_API_KEY}&i=${movieId}`
+  )
+  const movie: MovieDetails = await res.json()
+  return movie
+}
+// Axios
+const fetchMovieWithAxios = cache(async function (movieId: string) {
+  const { data: movie } = await axios.get<MovieDetails>(
+    `https://omdbapi.com/?apikey=9d38c929&i=${movieId}`
+  )
+  return movie
+})
+// Fetch with Caching
+async function fetchMovieWithCache(movieId: string) {
+  const res = await fetch(`https://omdbapi.com/?apikey=9d38c929&i=${movieId}`, {
+    cache: 'force-cache'
+  })
+  const movie: MovieDetails = await res.json()
+  return movie
+}
+// Axios with Caching
+async function fetchMovieWithAxiosCache(movieId: string) {
+  'use cache'
   const { data: movie } = await axios.get<MovieDetails>(
     `https://omdbapi.com/?apikey=9d38c929&i=${movieId}`
   )
@@ -67,3 +83,6 @@ export default async function MovieDetailsPage({
     </Modal>
   )
 }
+
+// Next.js 16 핵심 정리 | HEROPY.DEV
+// React Context API 핵심 정리 | HEROPY.DEV
