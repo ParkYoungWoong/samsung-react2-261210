@@ -76,6 +76,7 @@ export async function requireSession() {
 export async function signIn(formData: FormData) {
   'use server'
   const path = String(formData.get('redirectTo') || '')
+  console.log('PATH::', path)
   const res = await fetch(`${process.env.AUTH_API_URL}/signin`, {
     method: 'POST',
     headers,

@@ -1,15 +1,20 @@
-'use client'
 import { signIn } from '@/serverActions/auth'
 
 // http://localhost:3000/signin?redirectTo=/movies/tt4116284
-export default function SignInPage() {
+// http://localhost:3000/signin?redirectTo=/stores/71
+export default async function SignInPage({
+  searchParams
+}: PageProps<'/signin'>) {
+  const { redirectTo } = await searchParams
+
   return (
     <>
+      <h1>{redirectTo}</h1>
       <form action={signIn}>
         <input
           type="hidden"
           name="redirectTo"
-          value={123}
+          value={String(redirectTo || '/')}
         />
         <input
           type="text"

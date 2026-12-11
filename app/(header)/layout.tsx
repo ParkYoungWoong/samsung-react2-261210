@@ -1,5 +1,5 @@
 import { Suspense } from 'react'
-import Header from '@/components/Header'
+import Header from '@/components/headers/Header'
 
 export default function Layout({ children }: LayoutProps<'/'>) {
   return (

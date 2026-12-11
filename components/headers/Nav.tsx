@@ -11,23 +11,21 @@ const links = [
   { href: '/signin', label: 'Sign In' }
 ]
 
-export default function Header() {
+export default function Nav() {
   const pathname = usePathname() // '/', '/about'
   return (
-    <header>
-      <nav>
-        {/* <Link href="/">Home</Link>
+    <nav>
+      {/* <Link href="/">Home</Link>
         <Link href="/about">About</Link> */}
-        {links.map(link => (
-          <Link
-            key={link.href}
-            href={link.href}
-            prefetch={true}
-            className={`${pathname === link.href ? 'bg-red-500 text-white' : ''} px-2 py-1`}>
-            {link.label}
-          </Link>
-        ))}
-      </nav>
-    </header>
+      {links.map(link => (
+        <Link
+          key={link.href}
+          href={link.href}
+          prefetch={true}
+          className={`${pathname === link.href ? 'bg-red-500 text-white' : ''} px-2 py-1`}>
+          {link.label}
+        </Link>
+      ))}
+    </nav>
   )
 }

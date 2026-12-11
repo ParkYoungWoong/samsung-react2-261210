@@ -4,8 +4,6 @@ import Image from 'next/image'
 import Modal from '@/components/Modal'
 import Link from 'next/link'
 import type { Metadata } from 'next'
-import axios from 'axios'
-import { cache } from 'react'
 
 // Fetch
 async function fetchMovie(movieId: string) {
