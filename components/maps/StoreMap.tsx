@@ -3,7 +3,6 @@ import { useState } from 'react'
 import dynamic from 'next/dynamic'
 import { useQuery } from '@tanstack/react-query'
 import type { Store } from '@/types/store'
-// import LeafletMap from './LeafletMap'
 
 // Leaflet 은 불러오는 순간 브라우저의 window 객체를 읽기 때문에, 서버에서는 실행할 수 없습니다.
 // ssr: false 로 브라우저에서만 불러와야 합니다.

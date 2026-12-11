@@ -8,6 +8,8 @@ const links = [
   { href: '/movies', label: 'Movies' },
   { href: '/async', label: 'Async' },
   { href: '/parallel', label: 'Parallel' },
+  { href: '/stores', label: 'Stores' },
+  { href: '/map', label: 'Map' },
   { href: '/signin', label: 'Sign In' }
 ]
 

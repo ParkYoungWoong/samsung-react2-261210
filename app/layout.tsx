@@ -1,6 +1,7 @@
 import './globals.css'
 import { Noto_Sans_KR } from 'next/font/google'
 import type { Metadata } from 'next'
+import { QueryProvider } from '@/providers/query'
 
 const noto = Noto_Sans_KR({
   display: 'swap',
@@ -37,7 +38,9 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
     <html
       lang="ko"
       className={`antialiased ${noto.className}`}>
-      <body>{children}</body>
+      <body>
+        <QueryProvider>{children}</QueryProvider>
+      </body>
     </html>
   )
 }
