@@ -1,6 +1,8 @@
 // http://localhost:3000/stores
 // http://localhost:3000/stores?q=종로&page=7
 import { getStoresPage } from '@/lib/stores'
+import Pagination from '@/components/stores/Pagination'
+import Link from 'next/link'
 
 export default async function StoresPage({
   searchParams
@@ -15,6 +17,9 @@ export default async function StoresPage({
   return (
     <>
       <h1>매장 목록</h1>
+      <p>
+        총 매장수: {total}개 ({current} / {totalPages})
+      </p>
       <table className="border-separate border-spacing-x-4 text-left">
         <thead>
           <tr>
@@ -28,7 +33,9 @@ export default async function StoresPage({
         <tbody>
           {stores.map(store => (
             <tr key={store.id}>
-              <td>{store.name}</td>
+              <td>
+                <Link href={`/stores/${store.id}`}>{store.name}</Link>
+              </td>
               <td>{store.region}</td>
               <td>{store.manager}</td>
               <td>{store.status}</td>
@@ -37,6 +44,11 @@ export default async function StoresPage({
           ))}
         </tbody>
       </table>
+      <Pagination
+        current={current}
+        totalPages={totalPages}
+        query={query}
+      />
     </>
   )
 }
