@@ -15,29 +15,29 @@ async function fetchMovie(movieId: string) {
   const movie: MovieDetails = await res.json()
   return movie
 }
-// Axios
-const fetchMovieWithAxios = cache(async function (movieId: string) {
-  const { data: movie } = await axios.get<MovieDetails>(
-    `https://omdbapi.com/?apikey=9d38c929&i=${movieId}`
-  )
-  return movie
-})
-// Fetch with Caching
-async function fetchMovieWithCache(movieId: string) {
-  const res = await fetch(`https://omdbapi.com/?apikey=9d38c929&i=${movieId}`, {
-    cache: 'force-cache'
-  })
-  const movie: MovieDetails = await res.json()
-  return movie
-}
-// Axios with Caching
-async function fetchMovieWithAxiosCache(movieId: string) {
-  'use cache'
-  const { data: movie } = await axios.get<MovieDetails>(
-    `https://omdbapi.com/?apikey=9d38c929&i=${movieId}`
-  )
-  return movie
-}
+// // Axios
+// const fetchMovieWithAxios = cache(async function (movieId: string) {
+//   const { data: movie } = await axios.get<MovieDetails>(
+//     `https://omdbapi.com/?apikey=9d38c929&i=${movieId}`
+//   )
+//   return movie
+// })
+// // Fetch with Caching
+// async function fetchMovieWithCache(movieId: string) {
+//   const res = await fetch(`https://omdbapi.com/?apikey=9d38c929&i=${movieId}`, {
+//     cache: 'force-cache'
+//   })
+//   const movie: MovieDetails = await res.json()
+//   return movie
+// }
+// // Axios with Caching
+// async function fetchMovieWithAxiosCache(movieId: string) {
+//   'use cache'
+//   const { data: movie } = await axios.get<MovieDetails>(
+//     `https://omdbapi.com/?apikey=9d38c929&i=${movieId}`
+//   )
+//   return movie
+// }
 
 export async function generateMetadata({
   params
